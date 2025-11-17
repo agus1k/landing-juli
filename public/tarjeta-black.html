@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación Digital – Demo</title>
+    <!-- Fuentes iguales a la landing -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Paleta alineada con la landing */
+        --brand-beige: #eae0d5;
+        --brand-brown-100: #f9f6f2;
+        --brand-brown-900: #5e503f;
+
+        --primary: var(--brand-brown-900);
+        --primary-dark: #4a4033;
+        --primary-light: #c3a995;
+        --secondary: #c68b59;
+
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+
+        --dark: #2b2118;
+        --dark-light: #6b5b4a;
+        --light: #f9f6f2;
+        --border: #e2d4c5;
+        --text-primary: #3e3529;
+        --text-secondary: #7d6e5e;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        height: 100vh;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #f9f3ea 0,
+          #eae0d5 40%,
+          #e2d4c5 100%
+        );
+        overflow: hidden;
+        color: var(--text-primary);
+      }
+
+      /* --- IZQUIERDA: PANEL DE CONTROL --- */
+      .editor-panel {
+        width: 420px;
+        background: rgba(255, 255, 255, 0.96);
+        padding: 0;
+        border-right: 1px solid var(--border);
+        overflow: hidden;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 10px 30px rgba(57, 44, 31, 0.12);
+      }
+
+      .editor-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        padding: 24px;
+        flex-shrink: 0;
+      }
+
+      /* 🔹 BLOQUE DE LOGO + NOMBRE */
+.editor-header-brand {
+  display: flex;
+  flex-direction: column;      /* antes estaba en fila */
+  align-items: center;         /* centrado horizontal */
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.editor-header-brand-logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.editor-header-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.editor-header-brand-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.editor-header-brand-tagline {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+
+      .editor-header h2 {
+        margin: 0 0 12px 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Playfair Display", serif;
+      }
+
+      .editor-header p {
+        margin: 0;
+        font-size: 0.85rem;
+        opacity: 0.95;
+      }
+
+      .view-toggle {
+        display: flex;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        padding: 4px;
+        margin-top: 16px;
+      }
+
+      .view-toggle button {
+        flex: 1;
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+      }
+
+      .view-toggle button.active {
+        background: white;
+        color: var(--primary);
+      }
+
+      .editor-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .editor-footer {
+        padding: 16px 20px;
+        border-top: 1px solid var(--border);
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        flex-shrink: 0;
+      }
+
+      .editor-panel h3 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0 0 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-box {
+        background: var(--light);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+        transition: all 0.2s ease;
+      }
+
+      .section-box:hover {
+        border-color: var(--primary);
+        box-shadow: 0 4px 18px rgba(94, 80, 63, 0.18);
+      }
+
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .control-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .control-group label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+
+      .control-group input,
+      .control-group textarea {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        box-sizing: border-box;
+        background: white;
+        transition: all 0.2s ease;
+      }
+
+      .control-group input:focus,
+      .control-group textarea:focus {
+        background: white;
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(94, 80, 63, 0.2);
+      }
+
+      .control-group small {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      /* Estilos para secciones arrastrable */
+      .section-item {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+        transition: all 0.2s ease;
+      }
+
+      .section-item:hover {
+        border-color: var(--primary);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .section-item.dragging {
+        opacity: 0.5;
+        background: var(--light);
+      }
+
+      .section-item.drag-over {
+        border-top: 3px solid var(--primary);
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        min-width: 0;
+      }
+
+      .drag-handle {
+        cursor: move;
+        padding: 6px 8px;
+        background: var(--light);
+        border-radius: 6px;
+        user-select: none;
+        color: var(--text-secondary);
+        font-weight: bold;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+
+      .drag-handle:hover {
+        background: #e5d5c2;
+        color: var(--primary);
+      }
+
+      .section-buttons {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .btn-section {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .btn-delete {
+        background: #fee2e2;
+        color: var(--danger);
+      }
+
+      .btn-delete:hover {
+        background: #fecaca;
+      }
+
+      /* --- DERECHA: PREVISUALIZACIÓN --- */
+      .preview-area {
+        flex: 1;
+        background: radial-gradient(
+          circle at top,
+          #f9f3ea 0,
+          #eae0d5 40%,
+          #f5ece1 100%
+        );
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        overflow: hidden;
+      }
+
+      .preview-area.desktop-mode {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding-top: 40px;
+      }
+
+      /* EL CELULAR / INVITACIÓN */
+      .mobile-frame {
+        width: 390px;
+        height: 844px;
+        background-color: var(--black);
+        color: var(--white);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+        border-radius: 40px;
+        border: 10px solid #1a1a1a;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-frame.desktop-view {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        box-shadow: none;
+        border-radius: 24px;
+        border: none;
+        display: block;
+        overflow: visible;
+      }
+
+      /* ESTILOS DE LA INVITACIÓN (Black Theme) */
+      .invitation-content {
+        text-align: center;
+        padding-bottom: 60px;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .mobile-frame.desktop-view .invitation-content {
+        overflow: visible;
+        flex: none;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+        font-weight: 400;
+        margin: 0;
+      }
+      p {
+        font-weight: 300;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 85vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding-bottom: 80px;
+        background-size: cover;
+        background-position: center;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 1) 0%,
+          rgba(0, 0, 0, 0) 60%
+        );
+      }
+      .hero-text {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+
+      .super-title {
+        font-size: 0.9rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+      .main-names {
+        font-size: 3.5rem;
+        line-height: 1;
+        margin-bottom: 10px;
+        font-style: italic;
+      }
+      .main-date {
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        display: inline-block;
+        padding: 10px 20px;
+        margin-top: 20px;
+      }
+
+      /* Countdown */
+      .countdown-wrap {
+        padding: 40px 20px;
+        background: var(--black);
+      }
+      .timer {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .time-box {
+        border: 1px solid #333;
+        padding: 10px;
+        min-width: 60px;
+        border-radius: 4px;
+      }
+      .time-num {
+        font-size: 1.5rem;
+        font-family: "Playfair Display", serif;
+        color: var(--gold);
+      }
+      .time-lbl {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 5px;
+      }
+
+      /* Secciones Generales */
+      .section {
+        padding: 50px 30px;
+        border-bottom: 1px solid #222;
+      }
+      .section-title {
+        font-size: 2rem;
+        color: var(--gold);
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+
+      /* Botones Estilo "Black" */
+      .btn-gold {
+        display: inline-block;
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 12px 30px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-decoration: none;
+        margin-top: 20px;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .btn-gold:hover {
+        background: var(--gold);
+        color: var(--black);
+      }
+
+      /* Botón agregar sección */
+      .btn-add-section {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+      }
+
+      .btn-add-section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 14px rgba(94, 80, 63, 0.35);
+      }
+
+      /* --- DARK THEME PARA LA INVITACIÓN --- */
+      :root {
+        --gold: #c5a059;
+        --black: #000000;
+        --dark-gray: #111111;
+        --white: #ffffff;
+      }
+
+      .music-player {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 10;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        animation: spin 4s linear infinite;
+      }
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="editor-panel">
+      <div class="editor-header">
+        <!-- 🔹 Logo + marca fotógrafa -->
+        <div class="editor-header-brand">
+          <img
+            src="/logo.png"
+            alt="Logo fotógrafa"
+            class="editor-header-brand-logo"
+          />
+          <div class="editor-header-brand-text">
+            <div class="editor-header-brand-name"></div>
+            <div class="editor-header-brand-tagline">
+              
+            </div>
+          </div>
+        </div>
+
+        
+        <p>Personaliza tu invitación de boda en tiempo real</p>
+        <div class="view-toggle">
+          <button
+            onclick="setViewMode('mobile')"
+            id="btn-mobile"
+            class="active"
+          >
+            📱 Celular
+          </button>
+          <button onclick="setViewMode('desktop')" id="btn-desktop">
+            💻 PC
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-content">
+        <!-- SECCIÓN HERO -->
+        <div class="section-box">
+          <h3>🎬 Hero Principal</h3>
+
+          <div class="control-group">
+            <label>Foto Portada (URL)</label>
+            <input
+              type="text"
+              id="in-bg"
+              value="https://cdn0.casamientos.com.ar/article-vendor/6224/3_2/1280/jpg/foto-954_7_116224-168070784357425.jpeg"
+              oninput="update()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Frase Superior</label>
+            <input
+              type="text"
+              id="in-super"
+              value="NOS CASAMOS"
+              oninput="update()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Nombres</label>
+            <input
+              type="text"
+              id="in-names"
+              value="Cami & Fran"
+              oninput="update()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Fecha del Evento</label>
+            <input
+              type="date"
+              id="in-date-picker"
+              oninput="updateCountdown()"
+            />
+            <small>Se actualizará el contador automáticamente</small>
+          </div>
+        </div>
+
+        <!-- FRASE EMOTIVA -->
+        <div class="section-box">
+          <h3>💬 Frase Emotiva</h3>
+
+          <div class="control-group">
+            <label>Texto</label>
+            <textarea id="in-quote" rows="3" oninput="update()">
+"El amor no se mira, se siente, y aún más cuando ella está junto a ti."</textarea
+            >
+          </div>
+        </div>
+
+        <!-- CONTADOR -->
+        <div class="section-box">
+          <h3>⏱️ Contador</h3>
+
+          <div class="control-group">
+            <label>Texto arriba del contador</label>
+            <input
+              type="text"
+              id="in-countdown-text"
+              value="Falta muy poco"
+              oninput="update()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Texto botón</label>
+            <input
+              type="text"
+              id="in-countdown-btn"
+              value="📅 Agendar Fecha"
+              oninput="update()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Link del botón</label>
+            <input
+              type="text"
+              id="in-countdown-link"
+              value="#"
+              oninput="update()"
+            />
+          </div>
+        </div>
+
+        <!-- SECCIONES DINÁMICAS -->
+        <div class="section-box">
+          <h3>📋 Secciones</h3>
+
+          <div id="sections-editor"></div>
+
+          <button onclick="addSection()" class="btn-add-section">
+            + Agregar Sección
+          </button>
+        </div>
+
+        <!-- CONFIRMACIÓN -->
+        <div class="section-box">
+          <h3>✅ Confirmación</h3>
+
+          <div class="control-group">
+            <label>Texto</label>
+            <textarea id="in-confirm-text" rows="2" oninput="update()">
+Es muy importante para nosotros que nos confirmes tu asistencia.</textarea
+            >
+          </div>
+
+          <div class="control-group">
+            <label>Texto del botón</label>
+            <input
+              type="text"
+              id="in-confirm-btn"
+              value="Confirmar por WhatsApp"
+              oninput="update()"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Link (WhatsApp)</label>
+            <input
+              type="text"
+              id="in-confirm-link"
+              value="#"
+              oninput="update()"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        Invitación Pro v2.0<br />Diseñado para invitaciones modernas
+      </div>
+    </div>
+
+    <div class="preview-area">
+      <div class="mobile-frame">
+        <div class="music-player">🎵</div>
+
+        <div class="invitation-content">
+          <div class="hero" id="hero-section">
+            <div class="hero-text">
+              <div class="super-title" id="out-super">NOS CASAMOS</div>
+              <h1 class="main-names" id="out-names">Cami & Fran</h1>
+              <div
+                class="main-date"
+                id="out-date-display"
+                style="
+                  border-top: 1px solid rgba(255, 255, 255, 0.3);
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                  display: inline-block;
+                  padding: 10px 20px;
+                  margin-top: 20px;
+                  font-size: 1.1rem;
+                  letter-spacing: 2px;
+                "
+              >
+                14 de Febrero
+              </div>
+            </div>
+          </div>
+
+          <div class="section" style="background-color: #111">
+            <p style="font-style: italic; font-size: 1.1rem" id="out-quote">
+              "El amor no se mira, se siente..."
+            </p>
+          </div>
+
+          <div class="countdown-wrap">
+            <p
+              id="countdown-text"
+              style="
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                font-size: 0.8rem;
+              "
+            >
+              Falta muy poco
+            </p>
+            <div class="timer">
+              <div class="time-box" data-type="dias">
+                <div class="time-num">84</div>
+                <div class="time-lbl">Días</div>
+              </div>
+              <div class="time-box" data-type="horas">
+                <div class="time-num">12</div>
+                <div class="time-lbl">Hs</div>
+              </div>
+              <div class="time-box" data-type="minutos">
+                <div class="time-num">30</div>
+                <div class="time-lbl">Min</div>
+              </div>
+              <div class="time-box" data-type="segundos">
+                <div class="time-num">05</div>
+                <div class="time-lbl">Seg</div>
+              </div>
+            </div>
+            <a href="#" id="countdown-btn" class="btn-gold">📅 Agendar Fecha</a>
+          </div>
+
+          <div id="dynamic-sections"></div>
+
+          <div class="section">
+            <h2 class="section-title">Confirmación</h2>
+            <p id="confirm-text">
+              Es muy importante para nosotros que nos confirmes tu asistencia.
+            </p>
+            <a
+              href="#"
+              id="confirm-btn"
+              class="btn-gold"
+              style="background: #25d366; border-color: #25d366; color: white"
+            >
+              Confirmar por WhatsApp
+            </a>
+          </div>
+
+          <div style="padding: 40px; font-size: 0.7rem; color: #ccc">
+            DISEÑADO POR AIVANGE
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Estado global de secciones
+      let sections = [
+        {
+          id: 1,
+          icon: "💍",
+          title: "Ceremonia",
+          text: "Basílica del Pilar",
+          details: "17:30 Hs - Puntual",
+          mapBtn: "📍 Ver en Mapa",
+          link: "#",
+          bgColor: "transparent",
+          bgImage: "",
+        },
+        {
+          id: 2,
+          icon: "🥂",
+          title: "Fiesta",
+          text: 'Salón "Los Olivos"',
+          details: "Después de la ceremonia",
+          mapBtn: "📍 Ver en Mapa",
+          link: "#",
+          bgColor: "#111",
+          bgImage: "",
+        },
+      ];
+      let nextSectionId = 3;
+      let currentViewMode = "mobile";
+
+      // Inicializar fecha con la de hoy
+      const today = new Date();
+      const weddingDate = new Date(2026, 1, 14); // 14 de febrero de 2026
+      document.getElementById("in-date-picker").valueAsDate = weddingDate;
+
+      // Renderizar editor de secciones
+      function renderSectionsEditor() {
+        const container = document.getElementById("sections-editor");
+        container.innerHTML = "";
+
+        sections.forEach((section, index) => {
+          const sectionDiv = document.createElement("div");
+          sectionDiv.className = "section-item";
+          sectionDiv.draggable = true;
+          sectionDiv.dataset.sectionId = section.id;
+
+          sectionDiv.innerHTML = `
+            <div class="section-header">
+              <div class="drag-handle" title="Arrastra para reordenar">⋮⋮</div>
+              <input type="text" value="${
+                section.icon
+              }" style="width: 50px; min-width: 50px; flex-shrink: 0; padding: 6px; border: 1px solid #ddd; border-radius: 3px; font-size: 1.2rem; text-align: center;" onchange="updateSection(${
+            section.id
+          }, 'icon', this.value)" />
+              <input type="text" value="${
+                section.title
+              }" placeholder="Título" style="min-width: 0; padding: 6px; border: 1px solid #ddd; border-radius: 3px; flex: 1;" onchange="updateSection(${
+            section.id
+          }, 'title', this.value)" />
+              <div class="section-buttons">
+                <button onclick="deleteSectionConfirm(${
+                  section.id
+                })" class="btn-section btn-delete">🗑️ Eliminar</button>
+              </div>
+            </div>
+            
+            <div class="control-group" style="margin-bottom: 10px;">
+              <input type="text" value="${
+                section.text
+              }" placeholder="Texto principal" onchange="updateSection(${
+            section.id
+          }, 'text', this.value)" />
+            </div>
+            
+            <div class="control-group" style="margin-bottom: 10px;">
+              <input type="text" value="${
+                section.details
+              }" placeholder="Detalles adicionales" onchange="updateSection(${
+            section.id
+          }, 'details', this.value)" />
+            </div>
+            
+            <div class="control-group" style="margin-bottom: 10px;">
+              <input type="text" value="${
+                section.mapBtn
+              }" placeholder="Texto del botón" onchange="updateSection(${
+            section.id
+          }, 'mapBtn', this.value)" />
+            </div>
+            
+            <div class="control-group" style="margin-bottom: 10px;">
+              <input type="text" value="${
+                section.link
+              }" placeholder="Link" onchange="updateSection(${
+            section.id
+          }, 'link', this.value)" />
+            </div>
+            
+            <div class="control-group">
+              <label style="margin-bottom: 3px;">Color de fondo</label>
+              <input type="color" value="${
+                section.bgColor === "transparent" || section.bgColor === ""
+                  ? "#000000"
+                  : section.bgColor
+              }" style="width: 100%; height: 36px; border: 1px solid #ddd; border-radius: 3px; cursor: pointer;" onchange="updateSection(${
+            section.id
+          }, 'bgColor', this.value)" />
+            </div>
+
+            <div class="control-group">
+              <label style="margin-bottom: 3px;">Imagen de fondo (URL)</label>
+              <input type="text" value="${
+                section.bgImage || ""
+              }" placeholder="https://ejemplo.com/imagen.jpg" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px;" onchange="updateSection(${
+            section.id
+          }, 'bgImage', this.value)" />
+              <small style="color: #888; margin-top: 4px; display: block;">Pegá la URL de una imagen. Esto se superpondrá sobre el color de fondo.</small>
+            </div>
+          `;
+
+          container.appendChild(sectionDiv);
+        });
+      }
+
+      function addSection() {
+        sections.push({
+          id: nextSectionId++,
+          icon: "📌",
+          title: "Nueva Sección",
+          text: "Texto aquí",
+          details: "Detalles",
+          mapBtn: "✨ Más info",
+          link: "#",
+          bgColor: "#000000",
+          bgImage: "",
+        });
+        renderSectionsEditor();
+        update();
+      }
+
+      function updateSection(id, field, value) {
+        const section = sections.find((s) => s.id === id);
+        if (section) {
+          section[field] = value;
+          update();
+        }
+      }
+
+      function deleteSection(id) {
+        sections = sections.filter((s) => s.id !== id);
+        renderSectionsEditor();
+        update();
+      }
+
+      function deleteSectionConfirm(id) {
+        if (confirm("¿Estás seguro de que deseas eliminar esta sección?")) {
+          deleteSection(id);
+        }
+      }
+
+      // Funcionalidad de arrastrar y soltar
+      let draggedElement = null;
+      let draggedSectionId = null;
+
+      document.addEventListener("dragstart", function (e) {
+        if (e.target.closest(".section-item")) {
+          draggedElement = e.target.closest(".section-item");
+          draggedSectionId = parseInt(draggedElement.dataset.sectionId);
+          draggedElement.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+        }
+      });
+
+      document.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+
+        const sectionItem = e.target.closest(".section-item");
+        if (sectionItem && sectionItem !== draggedElement) {
+          sectionItem.classList.add("drag-over");
+        }
+      });
+
+      document.addEventListener("dragleave", function (e) {
+        const sectionItem = e.target.closest(".section-item");
+        if (sectionItem) {
+          sectionItem.classList.remove("drag-over");
+        }
+      });
+
+      document.addEventListener("drop", function (e) {
+        e.preventDefault();
+
+        const sectionItem = e.target.closest(".section-item");
+        if (sectionItem && sectionItem !== draggedElement) {
+          const draggedIndex = sections.findIndex(
+            (s) => s.id === draggedSectionId
+          );
+          const targetIndex = sections.findIndex(
+            (s) => s.id === parseInt(sectionItem.dataset.sectionId)
+          );
+
+          if (draggedIndex !== -1 && targetIndex !== -1) {
+            // Intercambiar elementos
+            [sections[draggedIndex], sections[targetIndex]] = [
+              sections[targetIndex],
+              sections[draggedIndex],
+            ];
+            renderSectionsEditor();
+            update();
+          }
+        }
+
+        // Limpiar
+        document.querySelectorAll(".section-item").forEach((el) => {
+          el.classList.remove("drag-over", "dragging");
+        });
+        draggedElement = null;
+        draggedSectionId = null;
+      });
+
+      document.addEventListener("dragend", function (e) {
+        document.querySelectorAll(".section-item").forEach((el) => {
+          el.classList.remove("drag-over", "dragging");
+        });
+        draggedElement = null;
+        draggedSectionId = null;
+      });
+
+      function setViewMode(mode) {
+        currentViewMode = mode;
+        const mobileFrame = document.querySelector(".mobile-frame");
+        const previewArea = document.querySelector(".preview-area");
+        const btnMobile = document.getElementById("btn-mobile");
+        const btnDesktop = document.getElementById("btn-desktop");
+
+        if (mode === "desktop") {
+          mobileFrame.classList.add("desktop-view");
+          previewArea.classList.add("desktop-mode");
+          btnMobile.classList.remove("active");
+          btnDesktop.classList.add("active");
+        } else {
+          mobileFrame.classList.remove("desktop-view");
+          previewArea.classList.remove("desktop-mode");
+          btnMobile.classList.add("active");
+          btnDesktop.classList.remove("active");
+        }
+      }
+
+      function calculateCountdown(targetDate) {
+        const now = new Date();
+        const difference = targetDate - now;
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / 1000 / 60) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        return { days, hours, minutes, seconds };
+      }
+
+      function updateCountdown() {
+        const dateInput = document.getElementById("in-date-picker").value;
+        if (!dateInput) return;
+
+        const targetDate = new Date(dateInput + "T23:59:59");
+        update();
+      }
+
+      function update() {
+        // Obtener valores
+        var bg = document.getElementById("in-bg").value;
+        var superT = document.getElementById("in-super").value;
+        var names = document.getElementById("in-names").value;
+        var quote = document.getElementById("in-quote").value;
+        var countdownText = document.getElementById("in-countdown-text").value;
+        var countdownBtn = document.getElementById("in-countdown-btn").value;
+        var countdownLink = document.getElementById("in-countdown-link").value;
+        var confirmText = document.getElementById("in-confirm-text").value;
+        var confirmBtn = document.getElementById("in-confirm-btn").value;
+        var confirmLink = document.getElementById("in-confirm-link").value;
+
+        // Actualizar hero
+        if (bg)
+          document.getElementById("hero-section").style.backgroundImage =
+            "url('" + bg + "')";
+        document.getElementById("out-super").innerText = superT;
+        document.getElementById("out-names").innerText = names;
+        document.getElementById("out-quote").innerText = quote;
+
+        // Actualizar contador
+        const dateInput = document.getElementById("in-date-picker").value;
+        if (dateInput) {
+          const targetDate = new Date(dateInput + "T23:59:59");
+          const countdown = calculateCountdown(targetDate);
+
+          document.getElementById("countdown-text").innerText = countdownText;
+          document.querySelector(
+            ".timer [data-type='dias'] .time-num"
+          ).innerText = countdown.days;
+          document.querySelector(
+            ".timer [data-type='horas'] .time-num"
+          ).innerText = String(countdown.hours).padStart(2, "0");
+          document.querySelector(
+            ".timer [data-type='minutos'] .time-num"
+          ).innerText = String(countdown.minutes).padStart(2, "0");
+          document.querySelector(
+            ".timer [data-type='segundos'] .time-num"
+          ).innerText = String(countdown.seconds).padStart(2, "0");
+          document.getElementById("countdown-btn").innerText = countdownBtn;
+          document.getElementById("countdown-btn").href = countdownLink;
+        }
+
+        // Actualizar confirmación
+        document.getElementById("confirm-text").innerText = confirmText;
+        document.getElementById("confirm-btn").innerText = confirmBtn;
+        document.getElementById("confirm-btn").href = confirmLink;
+
+        // Actualizar secciones dinámicas
+        const sectionsContainer = document.getElementById("dynamic-sections");
+        sectionsContainer.innerHTML = "";
+
+        sections.forEach((section) => {
+          const sectionDiv = document.createElement("div");
+          sectionDiv.className = "section";
+          sectionDiv.style.backgroundColor = section.bgColor;
+
+          // Aplicar imagen de fondo si existe
+          if (section.bgImage) {
+            sectionDiv.style.backgroundImage = `url('${section.bgImage}')`;
+            sectionDiv.style.backgroundSize = "cover";
+            sectionDiv.style.backgroundPosition = "center";
+            sectionDiv.style.backgroundAttachment = "fixed";
+            sectionDiv.style.position = "relative";
+          }
+
+          sectionDiv.innerHTML = `
+            <div style="font-size: 2rem; margin-bottom: 10px">${section.icon}</div>
+            <h2 class="section-title">${section.title}</h2>
+            <p>${section.text}</p>
+            <p>${section.details}</p>
+            <a href="${section.link}" class="btn-gold">${section.mapBtn}</a>
+          `;
+
+          sectionsContainer.appendChild(sectionDiv);
+        });
+      }
+
+      // Inicializar
+      renderSectionsEditor();
+      update();
+
+      // Actualizar contador cada segundo
+      setInterval(() => {
+        const dateInput = document.getElementById("in-date-picker").value;
+        if (dateInput) {
+          const targetDate = new Date(dateInput + "T23:59:59");
+          const countdown = calculateCountdown(targetDate);
+
+          const timerElements = document.querySelectorAll(
+            ".timer [data-type] .time-num"
+          );
+          if (timerElements.length >= 4) {
+            timerElements[0].innerText = countdown.days;
+            timerElements[1].innerText = String(countdown.hours).padStart(
+              2,
+              "0"
+            );
+            timerElements[2].innerText = String(countdown.minutes).padStart(
+              2,
+              "0"
+            );
+            timerElements[3].innerText = String(countdown.seconds).padStart(
+              2,
+              "0"
+            );
+          }
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
